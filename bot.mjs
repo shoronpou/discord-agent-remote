@@ -1040,8 +1040,15 @@ export class DiscordAgentBot {
       const valid = approval.expiresAt > now() && task.status === 'running' && this.runner.permissionRuns?.get(taskId) === pending.run
         && pending.inputHash === sha256(stableJson(pending.payload.tool_input))
         && approval.binding === sha256(stableJson({ task: approvalBinding(task, 'tool'), tool: pending.payload.tool_name, inputHash: pending.inputHash }));
-      pending.finish(kind === 'ta' && valid, valid ? 'Denied by owner' : 'Permission request expired or changed', user.id);
-      return reply(kind === 'ta' && valid ? 'このツール操作1回を承認した。' : 'このツール操作は実行しない。');
+      const allowed = kind === 'ta' && valid;
+      // Record which button was pressed, then turn the card into a result card so the decision is visible afterwards.
+      this.store.audit('tool_button', { taskId, nonce, button: kind === 'ta' ? 'approve' : 'reject', valid, by: user.id });
+      pending.finish(allowed, valid ? 'Denied by owner' : 'Permission request expired or changed', user.id);
+      const result = allowed ? `### ✅ 承認 — この ${pending.payload.tool_name} 操作1回を実行（<@${user.id}>）`
+        : `### ⛔ 却下 — この ${pending.payload.tool_name} 操作は実行しない（<@${user.id}>${valid ? '' : '・期限切れか内容が変わっていた'}）`;
+      return this.rest.callback(i, { type: CB.UPDATE_MESSAGE, data: { flags: MSG_FLAGS.IS_COMPONENTS_V2, allowed_mentions: { parse: [] }, components: [V2.container([
+        V2.text(`${result}\nタスク: \`${taskId}\`\nSHA-256: \`${pending.inputHash}\``),
+      ], allowed ? COLORS.ok : COLORS.bad)] } });
     }
     if (kind === 'cx') {
       const r = this.cancelTask(taskId, user.id);

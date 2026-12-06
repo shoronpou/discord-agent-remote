@@ -619,6 +619,10 @@ test('tool承認: loopback HTTP→本人の単発承認、他人/不正token/改
     assert(longCard.files?.[0]?.data === JSON.stringify(longInput.tool_input, null, 2), '長い操作の全文を添付していない');
     await bot.handleInteraction(interaction(3, { custom_id: `da:td:${task.id}:${pending().nonce}` }));
     assert(await decision(longResponse) === 'deny', '長い操作の却下が返らない');
+    const lastButton = store.db.prepare("SELECT json FROM audit WHERE kind='tool_button' ORDER BY rowid DESC LIMIT 1").get();
+    assert(lastButton && JSON.parse(lastButton.json).button === 'reject', '却下ボタンが監査に残っていない');
+    const rejectedCard = rest.of('CALLBACK').at(-1).body;
+    assert(rejectedCard.type === 7 && JSON.stringify(rejectedCard.data).includes('⛔ 却下') && !JSON.stringify(rejectedCard.data).includes('"type":2'), '却下後のカードが結果表示になっていない');
     bot.gatewayFactory = opts => ({ state: 'ready', async start() {}, stop() {}, setState(state) { this.state = state; opts.onState(state); } });
     await bot.start();
     const gatewayLost = send(); await waitFor(pending, 1000, '接続断の承認');
