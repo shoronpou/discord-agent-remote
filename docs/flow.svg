@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 832" width="1040" height="832" role="img" aria-labelledby="t d">
+<title id="t">discord-agent-remote: message and approval flow</title>
+<desc id="d">A task goes from the phone through Discord to the bot on the home PC, which starts the claude CLI. Each risky tool call reaches the bot as a PermissionRequest hook, becomes an approval card in the owner's DM, and the owner's tap decides allow or deny.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:#0f172a}
+.h{font-size:16px;font-weight:600}.s{font-size:12px;fill:#475569}.l{font-size:14px}.n{font-size:12px;fill:#92400e}
+</style>
+<rect width="1040" height="832" fill="#ffffff"/>
+<rect x="515" y="14" width="500" height="804" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="6 5"/>
+<text x="530" y="36" class="s">your PC (outbound connections only; the hook port listens on 127.0.0.1)</text>
+<rect x="35" y="52" width="190" height="58" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="130" y="78" text-anchor="middle" class="h">Phone</text><text x="130" y="97" text-anchor="middle" class="s">Discord app</text>
+<line x1="130" y1="110" x2="130" y2="762" stroke="#94a3b8" stroke-dasharray="4 4"/>
+<rect x="295" y="52" width="190" height="58" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="390" y="78" text-anchor="middle" class="h">Discord</text><text x="390" y="97" text-anchor="middle" class="s">DM with your bot</text>
+<line x1="390" y1="110" x2="390" y2="762" stroke="#94a3b8" stroke-dasharray="4 4"/>
+<rect x="555" y="52" width="190" height="58" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="650" y="78" text-anchor="middle" class="h">Bot</text><text x="650" y="97" text-anchor="middle" class="s">node bot.mjs</text>
+<line x1="650" y1="110" x2="650" y2="762" stroke="#94a3b8" stroke-dasharray="4 4"/>
+<rect x="815" y="52" width="190" height="58" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="910" y="78" text-anchor="middle" class="h">claude CLI</text><text x="910" y="97" text-anchor="middle" class="s">claude -p (Claude Code)</text>
+<line x1="910" y1="110" x2="910" y2="762" stroke="#94a3b8" stroke-dasharray="4 4"/>
+<line x1="134" y1="150" x2="386" y2="150" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="260" y="143" text-anchor="middle" class="l">1  task text</text>
+<line x1="394" y1="196" x2="646" y2="196" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="520" y="189" text-anchor="middle" class="l">2  message event</text><text x="520" y="210" text-anchor="middle" class="s">owner ID checked</text>
+<line x1="654" y1="242" x2="906" y2="242" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="780" y="235" text-anchor="middle" class="l">3  spawn claude -p</text><text x="780" y="256" text-anchor="middle" class="s">hook settings, one-time token in env</text>
+<line x1="906" y1="288" x2="654" y2="288" stroke="#b45309" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="780" y="281" text-anchor="middle" class="l">4  PermissionRequest hook</text><text x="780" y="302" text-anchor="middle" class="s">loopback POST to the bot</text>
+<line x1="646" y1="334" x2="394" y2="334" stroke="#b45309" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="520" y="327" text-anchor="middle" class="l">5  approval card</text><text x="520" y="348" text-anchor="middle" class="s">nonce, TTL, input hash</text>
+<line x1="386" y1="380" x2="134" y2="380" stroke="#b45309" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="260" y="373" text-anchor="middle" class="l">6  card on phone</text>
+<line x1="134" y1="426" x2="386" y2="426" stroke="#b45309" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="260" y="419" text-anchor="middle" class="l">7  tap Allow once / Deny</text>
+<line x1="394" y1="472" x2="646" y2="472" stroke="#b45309" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="520" y="465" text-anchor="middle" class="l">8  button event</text><text x="520" y="486" text-anchor="middle" class="s">owner and nonce re-checked</text>
+<line x1="654" y1="518" x2="906" y2="518" stroke="#b45309" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="780" y="511" text-anchor="middle" class="l">9  hook answer</text><text x="780" y="532" text-anchor="middle" class="s">allow once / deny</text>
+<line x1="906" y1="564" x2="654" y2="564" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="780" y="557" text-anchor="middle" class="l">10  result JSON</text><text x="780" y="578" text-anchor="middle" class="s">denials and errors checked</text>
+<line x1="646" y1="610" x2="394" y2="610" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="520" y="603" text-anchor="middle" class="l">11  result message</text>
+<line x1="386" y1="656" x2="134" y2="656" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="260" y="649" text-anchor="middle" class="l">12  push notification</text>
+<text x="20" y="724" class="n">Amber arrows (4-9): one approval per risky tool call.</text>
+<text x="20" y="742" class="n">Before a card is shown the bot refuses secrets, credential files,</text>
+<text x="20" y="760" class="n">unknown MCP tools and delete/send/publish-like input.</text>
+<text x="20" y="778" class="n">Nothing is stored as a permanent allow rule.</text>
+</svg>

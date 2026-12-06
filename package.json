@@ -1,0 +1,15 @@
+{
+  "name": "discord-agent-remote",
+  "version": "0.1.0",
+  "description": "Control Claude Code on your home PC from a Discord DM: send tasks, watch progress, approve each risky tool call from your phone.",
+  "type": "module",
+  "license": "MIT",
+  "author": "shoronpou",
+  "keywords": ["discord", "claude-code", "remote", "approval", "permission-request", "hooks", "agent"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node bot.mjs",
+    "test": "node bot.mjs --self-test",
+    "check": "node bot.mjs --check"
+  }
+}

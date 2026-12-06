@@ -1,0 +1,25 @@
+{
+  "defaultLane": "act",
+  "allowedLanes": ["act", "ask"],
+  "approvalLanes": ["act"],
+  "approvalTtlMinutes": 30,
+  "debounceMs": 3000,
+  "debounceMaxMs": 15000,
+  "maxConcurrent": 1,
+  "taskTimeoutMinutes": 40,
+  "maxPromptChars": 6000,
+  "editIntervalMs": 3000,
+  "registerCommands": true,
+  "diffPreview": true,
+  "ackReaction": true,
+  "healthPort": 19995,
+  "permissionMode": "default",
+  "claudeCommand": ["claude"],
+  "workDir": "",
+  "voice": {
+    "enabled": false,
+    "model": "large-v3-turbo",
+    "python": "python3",
+    "maxBytes": 26214400
+  }
+}
