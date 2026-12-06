@@ -12,7 +12,7 @@ This is a one-person project. I will acknowledge a report as soon as I can and a
 
 In scope: bypassing the owner check, replaying or forging approvals, the loopback hook endpoint accepting an unauthenticated or stale request, secrets or credential files reaching Discord through an approval card, the bot token reaching the `claude` child process, command injection through Discord input.
 
-Out of scope: a compromised Discord account or PC, Discord or Claude Code vulnerabilities themselves, and the documented limits in the README's "What is not protected" section (best-effort secret detection, Claude Code deciding which actions need a prompt (reads in the work directory never do; in the optional `auto` mode, most actions do not), keyword-based risk detection).
+Out of scope: a compromised Discord account or PC, Discord or Claude Code vulnerabilities themselves, and the documented limits in the README's "What is not protected" section (best-effort secret detection, Claude Code deciding which actions need a prompt (reads in the work directory never do; in the optional `auto` mode, most actions do not), keyword-based risk detection, and actions you have pre-allowed in your own Claude Code `permissions.allow` settings, which run without a card).
 
 ## Supported versions
 
